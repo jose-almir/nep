@@ -12,7 +12,7 @@ Delegated: Vite + Tailwind CSS v4 (`@tailwindcss/vite`), static build. Hosted on
 
 ## Users
 
-Visitors at an event in Fortaleza (presentation on 2026-12-10) and the people behind the NEP project showing it there. Many will open it on a phone; it may also be shown on a laptop or projector. Exact audience (students, community, beekeepers, researchers) not confirmed.
+Visitors at an event in Fortaleza and the people behind the NEP project showing it there. Many will open it on a phone; it may also be shown on a laptop or projector. Exact audience (students, community, beekeepers, researchers) not confirmed.
 
 ## Product Purpose
 
@@ -25,9 +25,9 @@ A local survey: species and maps catalogued by the NEP team for Ubajara specific
 ## Capabilities and Constraints
 
 - Species list with popular name, scientific name, flowering months, short description.
-- Maps of Ubajara with the species marked. Format unknown (image, KML or coordinates); this decides static vs interactive map.
+- Interactive map of four areas in Ubajara and Ibiapina with the plants marked.
 - Search/filter of species.
-- Deadline: 2026-12-10.
+- Deadline: 2026-12-15.
 
 ## Brand Commitments
 
@@ -37,9 +37,10 @@ A local survey: species and maps catalogued by the NEP team for Ubajara specific
 
 ## Evidence on Hand
 
-- Concept mockup only. Species shown in it (Ipê-amarelo, Limão, Girassol, Maracujá) are concept examples, not the confirmed catalog.
-- Photos and logo in `src/img/` are low-resolution crops of the mockup; to be replaced with originals.
-- Missing (requested from the team): real species catalog, maps, logo file, texts about the project, contacts and social links. Do not invent these.
+- Delivered by the team on 2026-12-10: flora survey (17 species with flowering months, `src/especies.js`), four property maps as PDF (22 plants, read into `src/areas.js`), project text, members, sources and Instagram.
+- The two sets share one species (marmeleiro), so the map does not follow the month filter.
+- Property owners' names are not published; the maps cover private land.
+- Still missing (asked on 2026-12-10): flowering months for the mapped plants, what NEP stands for (three versions exist), consent to publish exact locations, logo file, photos, some species identifications. Do not invent these.
 
 ## Product Principles
 
