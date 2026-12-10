@@ -3,22 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Flores que alimentam as abelhas em Ubajara (CE): quando cada espécie floresce e onde encontrá-la." />
+    <meta name="description" content="Flores que alimentam as abelhas na Serra da Ibiapaba (CE): quando cada espécie floresce e onde a equipe do NEP mapeou plantas." />
     <meta name="theme-color" content="#141414" />
     <link rel="canonical" href="https://nep.almirdev.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:site_name" content="NEP" />
     <meta property="og:url" content="https://nep.almirdev.com/" />
-    <meta property="og:title" content="NEP · Abelhas e flores de Ubajara" />
-    <meta property="og:description" content="Flores que alimentam as abelhas em Ubajara (CE): quando cada espécie floresce e onde encontrá-la." />
-    <meta property="og:image" content="https://nep.almirdev.com/og.jpg?v=2" />
+    <meta property="og:title" content="NEP · Abelhas e flores da Serra da Ibiapaba" />
+    <meta property="og:description" content="Flores que alimentam as abelhas na Serra da Ibiapaba (CE): quando cada espécie floresce e onde a equipe do NEP mapeou plantas." />
+    <meta property="og:image" content="https://nep.almirdev.com/og.jpg?v=3" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Página do NEP: abelha numa flor branca e o título Conectando abelhas e flores." />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/png" href="./src/img/logo.png" />
-    <title>NEP · Abelhas e flores de Ubajara</title>
+    <title>NEP · Abelhas e flores da Serra da Ibiapaba</title>
     <script type="module" src="./src/main.js"></script>
   </head>
   <body class="bg-white font-sans text-tinta antialiased">
@@ -27,7 +27,7 @@
     <!-- Work-in-progress notice; hidden with the rest of [data-pendente] once the team's content is in. -->
     <aside data-pendente aria-label="Aviso" class="faixa-obra px-4 py-1.5 text-center">
       <p class="inline-block rounded-full bg-tinta px-3 py-1 text-xs font-bold text-mel sm:text-sm">
-        <i data-lucide="construction" class="mr-1 inline size-4 align-[-3px]"></i>Site em construção · algumas informações e pontos do mapa são provisórios ou fictícios
+        <i data-lucide="construction" class="mr-1 inline size-4 align-[-3px]"></i>Site em construção · algumas informações ainda estão em confirmação
       </p>
     </aside>
 
@@ -50,8 +50,9 @@
           <ul class="flex flex-col gap-1 p-4 md:flex-row md:p-0">
             <li><a href="#inicio" class="nav-link" aria-current="true"><i data-lucide="house" class="size-5"></i>Início</a></li>
             <li><a href="#flores" class="nav-link"><i data-lucide="flower-2" class="size-5"></i>Flores</a></li>
-            <li data-pendente><a href="#mapas" class="nav-link"><i data-lucide="map-pin" class="size-5"></i>Mapas</a></li>
+            <li><a href="#mapas" class="nav-link"><i data-lucide="map-pin" class="size-5"></i>Mapas</a></li>
             <li><a href="#sobre" class="nav-link"><i data-lucide="info" class="size-5"></i>Sobre</a></li>
+            <li><a href="#contato" class="nav-link"><i data-lucide="mail" class="size-5"></i>Contato</a></li>
           </ul>
         </nav>
       </div>
@@ -77,8 +78,11 @@
             <h1 class="text-3xl leading-snug font-black md:mt-2 lg:text-4xl">
               Conectando <span class="text-mel">abelhas</span> e <span class="text-mel">flores</span> por um mundo mais vivo!
             </h1>
-            <p class="mt-4 max-w-md text-lg text-white/90">Descubra quais flores alimentam as abelhas em Ubajara e em que época cada uma floresce.</p>
-            <a href="#flores" class="btn mt-6">Explorar as flores <i data-lucide="chevron-right" class="size-5"></i></a>
+            <p class="mt-4 max-w-md text-lg text-white/90">Descubra quais flores alimentam as abelhas na Serra da Ibiapaba e em que época cada uma floresce.</p>
+            <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+              <a href="#flores" class="btn">Explorar as flores <i data-lucide="chevron-right" class="size-5"></i></a>
+              <a href="#mapas" class="flex min-h-11 items-center font-bold underline decoration-mel decoration-2 underline-offset-4 hover:decoration-white">Ver o mapa</a>
+            </div>
           </div>
         </div>
         <p class="pointer-events-none absolute top-8 right-8 hidden -rotate-12 rounded-xl bg-mata px-4 py-2 font-mao text-4xl leading-none lg:block" aria-hidden="true">Juntos por<br />a natureza!</p>
@@ -86,7 +90,7 @@
 
       <!-- Espécies -->
       <section id="flores" class="mx-auto max-w-7xl px-4 py-12 lg:px-8" aria-labelledby="flores-titulo">
-        <h2 id="flores-titulo" class="titulo-secao"><i data-lucide="flower-2" class="size-7 shrink-0"></i><span class="shrink-0">Espécies e onde encontrá-las</span></h2>
+        <h2 id="flores-titulo" class="titulo-secao"><i data-lucide="flower-2" class="size-7 shrink-0"></i><span>Plantas e floração</span></h2>
 
         <div class="mt-6 flex flex-col gap-4">
           <label class="relative block sm:max-w-sm">
@@ -104,10 +108,12 @@
         <div class="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
           <p id="contagem" class="text-sm font-semibold text-tinta/75" aria-live="polite"></p>
           <p class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-tinta/75">
-            <span class="flex items-center gap-1.5"><span class="size-4 rounded bg-mel"></span>Floresce</span>
+            <span class="flex items-center gap-1.5"><span class="grid size-4 place-items-center rounded bg-mel"><span class="size-1.5 rounded-full bg-tinta"></span></span>Floresce</span>
             <span class="flex items-center gap-1.5"><span class="size-4 rounded bg-tinta/6 ring-2 ring-tinta ring-offset-1"></span><span>Este mês (<span id="nome-mes-atual"></span>)</span></span>
           </p>
         </div>
+
+        <div id="busca-mapa" class="mt-4 flex flex-wrap gap-2 empty:hidden"></div>
 
         <div id="vazio" class="mt-4 hidden rounded-2xl bg-favo p-8 text-center">
           <p class="font-bold">Nenhuma espécie encontrada com esses filtros.</p>
@@ -124,47 +130,75 @@
         </div>
 
 
-        <div id="mapas" data-pendente class="mt-12">
-          <h3 class="flex items-center gap-2 text-xl font-extrabold lg:text-2xl"><i data-lucide="map-pin" class="size-6 shrink-0"></i>Onde encontrar em Ubajara</h3>
-          <p class="mt-1 text-tinta/75">Onde a equipe do NEP encontrou cada espécie na região de Ubajara.</p>
+        <h3 id="especies-titulo" class="mt-12 flex items-center gap-2 text-xl font-extrabold lg:text-2xl"><i data-lucide="flower-2" class="size-6 shrink-0"></i>Conheça as espécies</h3>
+        <ul id="lista-especies" class="mt-5 grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4"></ul>
+      </section>
 
-        <div class="mt-5 grid gap-5 lg:grid-cols-3">
-          <div id="mapa-card" class="flex flex-col overflow-hidden rounded-2xl border border-tinta/10 bg-white lg:col-span-2">
-            <div class="flex min-h-11 items-center justify-between gap-3 border-b border-tinta/10 bg-favo px-4 py-1 text-sm">
-              <p id="mapa-estado"></p>
-              <div class="flex shrink-0 items-center gap-1">
-                <button id="mapa-limpar" type="button" class="min-h-11 px-1 font-bold underline decoration-mel decoration-2 underline-offset-4 hover:decoration-tinta">Limpar</button>
-                <button id="mapa-cheia" type="button" aria-label="Abrir mapa em tela cheia" title="Tela cheia" class="-mr-2 grid size-11 place-items-center rounded-full hover:bg-mel/40">
-                  <i data-lucide="maximize-2" class="mapa-icone-abrir size-5"></i><i data-lucide="x" class="mapa-icone-fechar size-6"></i>
-                </button>
+      <!-- Mapa -->
+      <section id="mapas" class="bg-favo py-12" aria-labelledby="mapas-titulo">
+        <div class="mx-auto max-w-7xl px-4 lg:px-8">
+          <h2 id="mapas-titulo" class="titulo-secao"><i data-lucide="map-pin" class="size-7 shrink-0"></i><span>Mapa das plantas</span></h2>
+          <p class="mx-auto mt-4 max-w-prose text-center text-lg">Plantas que a equipe do NEP mapeou em quatro áreas de Ubajara e Ibiapina. Os meses de floração delas ainda estão sendo levantados.</p>
+
+          <div class="mt-8 grid gap-5 lg:grid-cols-3">
+            <div id="mapa-card" class="flex flex-col self-start overflow-hidden rounded-2xl border border-tinta/10 bg-white lg:col-span-2">
+              <div class="flex min-h-11 items-center justify-between gap-3 border-b border-tinta/10 bg-favo px-4 py-1 text-sm">
+                <p id="mapa-estado" aria-live="polite"></p>
+                <div class="flex shrink-0 items-center gap-1">
+                  <button id="mapa-voltar" type="button" class="min-h-11 px-1 font-bold underline decoration-mel decoration-2 underline-offset-4 hover:decoration-tinta">Ver todas</button>
+                  <button id="mapa-cheia" type="button" aria-label="Abrir mapa em tela cheia" title="Tela cheia" class="-mr-2 grid size-11 place-items-center rounded-full hover:bg-mel/40">
+                    <i data-lucide="maximize-2" class="mapa-icone-abrir size-5"></i><i data-lucide="x" class="mapa-icone-fechar size-6"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="mapa-caixa relative isolate aspect-4/3 max-h-[calc(100dvh-9rem)] lg:aspect-16/10">
+                <div id="mapa" class="size-full" role="region" aria-label="Mapa da Serra da Ibiapaba com as áreas e plantas mapeadas"></div>
               </div>
             </div>
-            <div class="mapa-caixa relative isolate aspect-4/3 lg:aspect-16/10">
-              <div id="mapa" class="size-full" role="region" aria-label="Mapa de Ubajara com os pontos de cada espécie"></div>
-              <p id="mapa-exemplo" class="pointer-events-none absolute top-3 left-1/2 z-[650] -translate-x-1/2 whitespace-nowrap rounded-full bg-tinta px-3 py-1 text-xs font-bold text-mel">Exemplo · pontos fictícios</p>
+            <div class="flex flex-col rounded-2xl border border-tinta/10 bg-white p-4">
+              <h3 class="px-2 text-lg font-extrabold">Áreas mapeadas</h3>
+              <p class="mt-1 px-2 text-sm text-tinta/75">Toque numa área para ver as plantas de perto.<span class="sm:hidden"> Para mover o mapa, abra em tela cheia.</span></p>
+              <ul id="lista-areas" class="mt-3 flex flex-col gap-1"></ul>
             </div>
           </div>
-          <div class="flex flex-col rounded-2xl border border-tinta/10 bg-white p-4">
-            <div class="flex items-center justify-between gap-3 px-2">
-              <h4 class="text-lg font-extrabold">Espécies no mapa</h4>
-              <button id="ver-todos" type="button" class="min-h-11 px-1 text-sm font-bold underline decoration-mel decoration-2 underline-offset-4 hover:decoration-tinta">Ver todos</button>
-            </div>
-            <p class="mt-1 px-2 text-sm text-tinta/75">Toque numa espécie para ver onde ela aparece.</p>
-            <ul id="legenda-mapa" class="mt-3 flex flex-col gap-1"></ul>
-          </div>
         </div>
-        </div>
-
-        <ul id="lista-especies" class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"></ul>
-
       </section>
 
       <!-- Sobre / importância / como ajudar -->
-      <section class="mx-auto grid max-w-7xl gap-5 px-4 py-12 lg:grid-cols-[1fr_1.4fr_1fr] lg:px-8" aria-labelledby="projeto-titulo">
+      <section class="mx-auto grid max-w-7xl gap-5 px-4 py-12 lg:grid-cols-[1.4fr_1fr] lg:px-8" aria-labelledby="projeto-titulo">
         <h2 id="projeto-titulo" class="sr-only">Sobre o projeto</h2>
-        <article id="sobre" class="escuro rounded-2xl bg-tinta p-6 text-white">
-          <h3 class="text-lg font-extrabold lg:text-xl text-mel">Sobre o NEP</h3>
-          <p class="mt-2 text-white/90">O NEP é um projeto dedicado à preservação das abelhas e da biodiversidade. Mostra a importância das flores e da polinização para o meio ambiente e para a agricultura.</p>
+        <article id="sobre" class="escuro grid gap-8 rounded-2xl bg-tinta p-6 text-white lg:col-span-full lg:grid-cols-[1.6fr_1fr] lg:p-8">
+          <div>
+            <h3 class="text-lg font-extrabold lg:text-xl text-mel">Sobre o NEP</h3>
+            <div class="mt-2 max-w-prose space-y-3 text-white/90">
+              <p>O NEP é um projeto voltado ao estudo, à valorização e à preservação dos polinizadores, especialmente das abelhas, e de sua relação com o meio ambiente e a agricultura.</p>
+              <p>O núcleo busca compreender a importância das abelhas para o equilíbrio dos ecossistemas e para a produtividade agrícola, destacando a necessidade de preservar as matas nativas, que oferecem abrigo e alimento aos polinizadores.</p>
+              <p>Por meio de pesquisas, observações e ferramentas tecnológicas, o NEP trabalha com o mapeamento de áreas de vegetação nativa e a identificação de espécies de plantas que fornecem néctar e pólen às abelhas durante diferentes épocas do ano.</p>
+              <p>Seu principal propósito é contribuir para a conservação dos polinizadores na Serra da Ibiapaba, incentivando práticas sustentáveis e aproximando a tecnologia, a preservação ambiental e a produção agrícola.</p>
+            </div>
+          </div>
+          <div class="space-y-5 text-white/90">
+            <div>
+              <h4 class="font-extrabold text-mel">Escola</h4>
+              <p class="mt-1">E.E.E.P. Governador Waldemar Alcântara</p>
+            </div>
+            <div>
+              <h4 class="font-extrabold text-mel">Integrantes</h4>
+              <p class="mt-1">Eric, Geovana, Maryane, Gustavo, Caio, Juan, Juarez, Rafael, Maria Isabele, Bryan, Thayssa, Karoline, Gladson e Fernanda.</p>
+            </div>
+            <details>
+              <summary class="w-fit cursor-pointer py-2 font-extrabold text-mel">Fontes do levantamento</summary>
+              <ul class="mt-1 list-disc space-y-1 pl-5 text-sm">
+                <li>Embrapa – Flora Apícola.</li>
+                <li>UFRPE – Recursos Florais para Abelhas Africanizadas na Caatinga (2021).</li>
+                <li>Atlas de Polens e Plantas Usados por Abelhas (2020).</li>
+                <li>Embrapa – Aspectos Ecológicos de <i>Cratylia argentea</i> (2018).</li>
+                <li>Mary Ellen dos Reis Diniz – Estudo sobre Abelhas Visitantes Florais da Pitangueira (2014).</li>
+                <li>Plano Territorial de Desenvolvimento Rural Sustentável – Serra da Ibiapaba (2011).</li>
+                <li>Plano de Manejo do Parque Nacional de Ubajara.</li>
+              </ul>
+            </details>
+          </div>
         </article>
 
         <article class="escuro flex flex-col gap-5 overflow-hidden rounded-2xl bg-tinta p-6 text-white sm:flex-row sm:items-center">
@@ -204,6 +238,8 @@
             <p class="text-sm text-white/85 italic">Natureza em Equilíbrio pela Polinização</p>
           </div>
         </div>
+
+        <a href="https://www.instagram.com/nep_gwa" target="_blank" rel="noopener" class="flex min-h-11 items-center font-bold text-mel underline decoration-mel/50 underline-offset-4 hover:decoration-mel">Instagram: @nep_gwa<span class="sr-only"> (abre em nova aba)</span></a>
 
         <p class="text-lg italic underline decoration-mel decoration-2 underline-offset-8">Mais flores, mais abelhas, um futuro melhor.</p>
       </div>
