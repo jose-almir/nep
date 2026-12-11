@@ -1,6 +1,6 @@
 # Pendências do site NEP
 
-**Prazo do site:** 15/12/2026 · **Respostas da equipe:** até sábado, 12/12 · Atualizado em 10/12/2026
+**Prazo do site:** 15/12/2026 · **Respostas da equipe:** até sábado, 12/12 · Atualizado em 11/12/2026
 
 ## 1. Respostas da equipe
 
@@ -10,10 +10,7 @@
 
 ### Mudam o conteúdo
 
-- [ ] **O que significa NEP?** Hoje o site usa a opção (a).
-  - (a) Natureza em Equilíbrio pela Polinização
-  - (b) Núcleo de Estudos e Pesquisa em Polinização
-  - (c) Núcleo de Estudo sobre Polinização na Serra da Ibiapaba
+- [x] **O que significa NEP?** Núcleo de Estudos e Pesquisas em Polinização (bio do Instagram @nep_gwa, 11/12).
 - [ ] **Meses de floração e nome científico das 19 plantas dos mapas.** Só temos os meses do marmeleiro.
 
   | Área | Plantas sem meses |
@@ -29,6 +26,8 @@
   - [ ] Feijão-bravo: floresce de janeiro a junho ou de abril a outubro?
   - [ ] Celestina e gardênia: são mesmo essas espécies?
   - [ ] Espécie exata: assa-peixe, jitiranda, ipê, pata-de-vaca e araçá
+- [ ] **Araçá:** floresce mesmo de setembro a novembro e em janeiro, sem dezembro?
+- [ ] **Contato:** a equipe ou a escola tem um e-mail para o site? Hoje o cartão "Fale com o NEP" só tem o Instagram @nep_gwa. (Cidade da escola já confirmada: Ubajara, CE.)
 
 ### Arquivos que não vieram
 

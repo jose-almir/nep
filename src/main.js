@@ -3,11 +3,11 @@ import '@fontsource/caveat/700.css'
 import 'leaflet/dist/leaflet.css'
 import './style.css'
 import L from 'leaflet'
-import { createIcons, House, Flower2, MapPin, Info, Mail, Menu, X, Search, ChevronRight, CalendarDays, Leaf, Check, ShieldCheck, TreeDeciduous, Ban, Recycle, Heart, Construction, Maximize2 } from 'lucide'
+import { createIcons, House, Flower2, MapPin, Info, MessageCircle, Menu, X, Search, ChevronRight, CalendarDays, Leaf, Check, ShieldCheck, TreeDeciduous, Ban, Construction, Maximize2 } from 'lucide'
 import { especies, MESES } from './especies.js'
 import { areas } from './areas.js'
 
-const icons = { House, Flower2, MapPin, Info, Mail, Menu, X, Search, ChevronRight, CalendarDays, Leaf, Check, ShieldCheck, TreeDeciduous, Ban, Recycle, Heart, Construction, Maximize2 }
+const icons = { House, Flower2, MapPin, Info, MessageCircle, Menu, X, Search, ChevronRight, CalendarDays, Leaf, Check, ShieldCheck, TreeDeciduous, Ban, Construction, Maximize2 }
 const desenharIcones = () => createIcons({ icons, attrs: { 'aria-hidden': 'true' } })
 
 const $ = (s) => document.querySelector(s)
@@ -53,9 +53,9 @@ links.forEach((a) => espiao.observe(document.getElementById(a.hash.slice(1))))
 const mesDaUrl = Number(new URLSearchParams(location.search).get('mes'))
 const filtro = { texto: '', mes: mesDaUrl >= 1 && mesDaUrl <= 12 ? mesDaUrl : 0 } // mes 0 = todos
 
-const MARCA_HOJE = 'ring-2 ring-tinta ring-offset-1 ring-offset-favo'
+// Same code as the calendar: black = flowers, yellow = this month.
 const celula = (floresce, n) =>
-  `${floresce ? 'bg-mel text-tinta' : 'bg-tinta/[0.06] text-tinta/60'}${n === mesAtual ? ` ${MARCA_HOJE}` : ''}`
+  floresce ? `bg-tinta ${n === mesAtual ? 'text-mel' : 'text-white'}` : n === mesAtual ? 'bg-mel/40 text-tinta' : 'text-tinta/55'
 
 function faixaMeses(meses) {
   const celulas = MESES.map(
@@ -67,29 +67,31 @@ function faixaMeses(meses) {
 
 const fato = (rotulo, valor) => (valor ? `<p><b>${rotulo}:</b> ${valor}</p>` : '')
 
-// Collapsed on phones, where 17 open cards would push everything else far down.
-// From tablets up they are always open: a closed card in the grid is stretched into an empty box.
+// Collapsed on phones, where 17 open cards would push everything else far down; the season stays visible.
+// From tablets up they are plain, always-open boxes: a closed card in the grid is stretched into an empty box.
 const largo = matchMedia('(min-width: 640px)')
 function cartao(e, aberto) {
   const pendente = [!e.oferece && 'o que oferece às abelhas', e.conferir].filter(Boolean).join('; ')
+  const [caixa, cabeca] = largo.matches ? ['div', 'div'] : ['details', 'summary']
   return `
   <li id="esp-${e.id}" style="view-transition-name: esp-${e.id}">
-    <details ${aberto ? 'open' : ''} class="group h-full overflow-hidden rounded-2xl border border-tinta/10 bg-favo">
-      <summary class="flex list-none items-center gap-3 p-4 ${largo.matches ? '' : 'cursor-pointer'}" ${largo.matches ? 'tabindex="-1"' : ''}>
+    <${caixa} ${aberto && !largo.matches ? 'open' : ''} class="group h-full overflow-hidden rounded-2xl border border-tinta/10 bg-favo">
+      <${cabeca} class="flex list-none items-center gap-3 p-4 ${largo.matches ? '' : 'cursor-pointer'}">
         <span class="marcador size-10 shrink-0">${iconeSvg(e, 'size-6')}</span>
         <div class="flex-1">
           <h4 class="text-lg leading-tight font-extrabold">${e.nome}</h4>
           <p class="text-sm text-tinta/75 italic">${e.cientifico}</p>
+          ${largo.matches ? '' : `<p class="text-sm font-semibold">${epoca(e)}</p>`}
         </div>
         ${largo.matches ? '' : '<i data-lucide="chevron-right" class="size-5 shrink-0 transition-transform group-open:rotate-90"></i>'}
-      </summary>
+      </${cabeca}>
       ${
         e.foto
           ? `<div class="relative mb-4">
         <img src="${fotos[`./img/plantas/${e.id}.webp`]}" alt="${e.foto.alt}" width="800" height="533" loading="lazy" class="aspect-3/2 w-full object-cover" />
         <a href="${e.foto.fonte}" target="_blank" rel="noopener" class="credito top-1.5 right-1.5" title="Ver foto original e licença">© ${e.foto.autor} · ${e.foto.licenca}<span class="sr-only"> (abre em nova aba)</span></a>
       </div>`
-          : `<div class="favo mb-4 hidden aspect-3/2 place-items-center bg-mel/25 sm:grid" aria-hidden="true"><span class="marcador size-24">${iconeSvg(e, 'size-14')}</span></div>`
+          : `<div class="mb-4 hidden aspect-3/2 place-items-center bg-tinta/[0.04] sm:grid" aria-hidden="true"><span class="marcador size-16">${iconeSvg(e, 'size-10')}</span></div>`
       }
       <div class="px-4 pb-5">
         ${faixaMeses(e.meses)}
@@ -102,7 +104,7 @@ function cartao(e, aberto) {
         </div>
         ${pendente ? `<p class="mt-3 text-sm text-tinta/75 italic">Ainda em confirmação: ${pendente}.</p>` : ''}
       </div>
-    </details>
+    </${caixa}>
   </li>`
 }
 
@@ -118,13 +120,13 @@ const barra = (e, m) => {
   if (!emFlor(e, m)) return ''
   const inicio = !emFlor(e, m - 1) ? 'ml-0.5 rounded-l-full sm:ml-1' : ''
   const fim = !emFlor(e, m + 1) ? 'mr-0.5 rounded-r-full sm:mr-1' : ''
-  return `<span class="block h-2 bg-tinta ${inicio} ${fim}"></span><span class="sr-only">floresce</span>`
+  return `<span class="block h-2 bg-tinta lg:h-3 ${inicio} ${fim}"></span><span class="sr-only">floresce</span>`
 }
 // The season in words under the name, so a row reads without following a column up to its month.
 const epoca = (e) => e.floracao.replace(/[a-zç]+/g, (p) => (MESES.some((m) => m.toLowerCase() === p) ? p.slice(0, 3) : p))
 const linhaCalendario = (e) => `
   <tr>
-    <th scope="row" class="py-1 pr-1 text-left text-xs font-bold sm:text-sm"><div class="flex items-center gap-1.5">${iconeSvg(e, 'size-4 shrink-0')}<div class="min-w-0"><a href="#esp-${e.id}" class="block truncate underline decoration-tinta/25 underline-offset-4 hover:decoration-tinta">${e.nome}</a><span class="block text-[11px] font-semibold text-tinta/70 sm:text-xs">${epoca(e)}</span></div></div></th>
+    <th scope="row" class="py-1 pr-1 text-left text-xs font-bold sm:text-sm"><div class="flex items-center gap-1.5">${iconeSvg(e, 'size-4 shrink-0 lg:size-5')}<div class="min-w-0"><a href="#esp-${e.id}" class="block truncate underline decoration-tinta/25 underline-offset-4 hover:decoration-tinta lg:text-base">${e.nome}</a><span class="block text-[11px] font-semibold text-tinta/70 sm:text-xs lg:text-sm">${epoca(e)}</span></div></div></th>
     ${MESES.map((_, i) => `<td class="${trilho(i + 1)}">${barra(e, i + 1)}</td>`).join('')}
   </tr>`
 
@@ -227,7 +229,7 @@ function renderizar() {
   const n = visiveis.length
   $('#contagem').textContent = !n && noMapa.length ? 'Encontrada só no mapa' :
     (n === 1 ? '1 espécie' : `${n} espécies`) + (filtro.mes ? ` florescendo em ${MESES[filtro.mes - 1]}` : '')
-  document.querySelectorAll('#meses .chip').forEach((c) => c.setAttribute('aria-pressed', Number(c.value) === filtro.mes))
+  document.querySelectorAll('#meses .chip[aria-pressed]').forEach((c) => c.setAttribute('aria-pressed', Number(c.value) === filtro.mes))
   document.querySelectorAll('#calendario thead th[data-mes]').forEach((th) => {
     th.classList.toggle('bg-tinta', Number(th.dataset.mes) === filtro.mes)
     th.classList.toggle('text-mel', Number(th.dataset.mes) === filtro.mes)
@@ -245,13 +247,13 @@ function atualizar(mudanca) {
 }
 
 // Shortcuts span half the mobile grid; months fill two rows of six below them.
-const chip = (valor, rotulo, extra = '') =>
-  `<button type="button" class="chip ${extra}" value="${valor}" aria-pressed="false">${rotulo}</button>`
+const chip = (valor, rotulo, extra = '', atalho = false) =>
+  `<button type="button" class="chip ${extra}" value="${valor}" ${atalho ? '' : 'aria-pressed="false"'}>${rotulo}</button>`
 $('#meses').innerHTML = [
   chip(0, 'Todos', 'col-span-3'),
-  chip(mesAtual, `Agora: ${MESES[mesAtual - 1]}`, 'col-span-3 normal-case'),
+  chip(mesAtual, `Agora: ${MESES[mesAtual - 1]}`, 'col-span-3 normal-case', true),
   ...MESES.map((m, i) =>
-    chip(i + 1, `${m.slice(0, 3)}<span class="sr-only">${m.slice(3)}</span>`, i + 1 === mesAtual ? 'ring-2 ring-tinta ring-offset-2' : ''),
+    chip(i + 1, `${m.slice(0, 3)}<span class="sr-only">${m.slice(3)}</span>`),
   ),
 ].join('')
 
@@ -259,7 +261,7 @@ $('#calendario thead tr').innerHTML =
   '<th scope="col" class="px-1 text-left text-xs font-bold text-tinta/75">Espécie</th>' +
   MESES.map(
     (m, i) =>
-      `<th scope="col" data-mes="${i + 1}" aria-label="${m}" class="rounded-md py-1 text-xs font-extrabold uppercase"><span class="sm:hidden">${m[0]}</span><span class="hidden sm:inline">${m.slice(0, 3)}</span></th>`,
+      `<th scope="col" data-mes="${i + 1}" aria-label="${m}" class="rounded-md py-1 text-xs font-extrabold uppercase lg:text-sm"><span class="sm:hidden">${m[0]}</span><span class="hidden sm:inline">${m.slice(0, 3)}</span></th>`,
   ).join('')
 
 // How many species of the whole survey flower each month: shows the months bees have the least food.
@@ -267,7 +269,7 @@ const porMes = MESES.map((_, i) => especies.filter((e) => e.meses.includes(i + 1
 $('#calendario thead').insertAdjacentHTML(
   'beforeend',
   `<tr><th scope="row" class="px-1 text-left text-xs font-bold text-tinta/75"><span class="sm:hidden">Em flor</span><span class="hidden sm:inline">Espécies em flor</span></th>${porMes
-    .map((n, i) => `<td class="h-7 text-center text-xs font-bold text-tinta/75" title="${n} espécies em flor em ${MESES[i]}">${n}</td>`)
+    .map((n, i) => `<td class="h-7 text-center text-xs font-bold text-tinta/75 lg:text-sm" title="${n} espécies em flor em ${MESES[i]}">${n}</td>`)
     .join('')}</tr>`,
 )
 
@@ -327,11 +329,11 @@ $('#busca-mapa').addEventListener('click', (ev) => {
 // Calendar names link to their card; the browser scrolls, we just open it first.
 $('#calendario').addEventListener('click', (ev) => {
   const link = ev.target.closest('a')
-  if (link) document.querySelector(`${link.hash} details`).open = true
+  const card = link && document.querySelector(`${link.hash} details`)
+  if (card) card.open = true
 })
 
 largo.addEventListener('change', renderizar)
-$('#lista-especies').addEventListener('click', (ev) => largo.matches && ev.target.closest('summary') && ev.preventDefault())
 renderizar()
 // The QR code opens ?mes=12: start at the result instead of the cover.
 if (filtro.mes && !location.hash && scrollY === 0) $('#flores').scrollIntoView({ behavior: 'instant' })

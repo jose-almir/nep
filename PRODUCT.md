@@ -31,7 +31,7 @@ A local survey: species and maps catalogued by the NEP team for Ubajara specific
 
 ## Brand Commitments
 
-- Name: NEP, "Natureza em Equilíbrio pela Polinização". Slogan: "Mais flores, mais abelhas, um futuro melhor."
+- Name: NEP, "Núcleo de Estudos e Pesquisas em Polinização" (confirmed from the team's Instagram bio, 2026-12-11). Slogan: "Mais flores, mais abelhas, um futuro melhor."
 - Visual identity from the approved concept image: bee-in-hexagon logo, yellow and black, honeycomb motif. The user confirmed this identity is binding.
 - Language: Brazilian Portuguese.
 
