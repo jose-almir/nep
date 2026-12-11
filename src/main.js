@@ -67,19 +67,21 @@ function faixaMeses(meses) {
 
 const fato = (rotulo, valor) => (valor ? `<p><b>${rotulo}:</b> ${valor}</p>` : '')
 
-// Collapsed on phones, where 17 open cards would push everything else far down; open from tablets up.
+// Collapsed on phones, where 17 open cards would push everything else far down.
+// From tablets up they are always open: a closed card in the grid is stretched into an empty box.
+const largo = matchMedia('(min-width: 640px)')
 function cartao(e, aberto) {
   const pendente = [!e.oferece && 'o que oferece às abelhas', e.conferir].filter(Boolean).join('; ')
   return `
   <li id="esp-${e.id}" style="view-transition-name: esp-${e.id}">
     <details ${aberto ? 'open' : ''} class="group h-full overflow-hidden rounded-2xl border border-tinta/10 bg-favo">
-      <summary class="flex cursor-pointer list-none items-center gap-3 p-4">
+      <summary class="flex list-none items-center gap-3 p-4 ${largo.matches ? '' : 'cursor-pointer'}" ${largo.matches ? 'tabindex="-1"' : ''}>
         <span class="marcador size-10 shrink-0">${iconeSvg(e, 'size-6')}</span>
         <div class="flex-1">
           <h4 class="text-lg leading-tight font-extrabold">${e.nome}</h4>
           <p class="text-sm text-tinta/75 italic">${e.cientifico}</p>
         </div>
-        <i data-lucide="chevron-right" class="size-5 shrink-0 transition-transform group-open:rotate-90"></i>
+        ${largo.matches ? '' : '<i data-lucide="chevron-right" class="size-5 shrink-0 transition-transform group-open:rotate-90"></i>'}
       </summary>
       ${
         e.foto
@@ -107,10 +109,23 @@ function cartao(e, aberto) {
 const iconeSvg = (e, classe) =>
   `<svg viewBox="0 0 24 24" class="${classe}" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${e.icone}</svg>`
 
+// Calendar months are one continuous bar per species. Months wrap around, so a season like
+// outubro a janeiro runs off the right edge and back in from the left instead of ending there.
+const emFlor = (e, m) => e.meses.includes(((m + 11) % 12) + 1)
+// Light month lines and alternating column tint let the eye follow a column down a long table.
+const trilho = (m) => `border-l border-tinta/10 p-0 ${m === mesAtual ? 'bg-mel/40' : m % 2 ? 'bg-tinta/[0.05]' : ''}`
+const barra = (e, m) => {
+  if (!emFlor(e, m)) return ''
+  const inicio = !emFlor(e, m - 1) ? 'ml-0.5 rounded-l-full sm:ml-1' : ''
+  const fim = !emFlor(e, m + 1) ? 'mr-0.5 rounded-r-full sm:mr-1' : ''
+  return `<span class="block h-2 bg-tinta ${inicio} ${fim}"></span><span class="sr-only">floresce</span>`
+}
+// The season in words under the name, so a row reads without following a column up to its month.
+const epoca = (e) => e.floracao.replace(/[a-zç]+/g, (p) => (MESES.some((m) => m.toLowerCase() === p) ? p.slice(0, 3) : p))
 const linhaCalendario = (e) => `
   <tr>
-    <th scope="row" class="pr-1 text-left text-xs font-bold sm:text-sm"><a href="#esp-${e.id}" class="block truncate py-1 underline decoration-tinta/25 underline-offset-4 hover:decoration-tinta">${iconeSvg(e, 'mr-1.5 inline size-4 align-[-3px]')}${e.nome}</a></th>
-    ${MESES.map((_, i) => `<td class="h-7 rounded-md ${celula(e.meses.includes(i + 1), i + 1)}">${e.meses.includes(i + 1) ? '<span class="mx-auto block size-1.5 rounded-full bg-tinta sm:size-2"></span><span class="sr-only">floresce</span>' : ''}</td>`).join('')}
+    <th scope="row" class="py-1 pr-1 text-left text-xs font-bold sm:text-sm"><div class="flex items-center gap-1.5">${iconeSvg(e, 'size-4 shrink-0')}<div class="min-w-0"><a href="#esp-${e.id}" class="block truncate underline decoration-tinta/25 underline-offset-4 hover:decoration-tinta">${e.nome}</a><span class="block text-[11px] font-semibold text-tinta/70 sm:text-xs">${epoca(e)}</span></div></div></th>
+    ${MESES.map((_, i) => `<td class="${trilho(i + 1)}">${barra(e, i + 1)}</td>`).join('')}
   </tr>`
 
 /* ---------- Mapa ---------- */
@@ -195,9 +210,8 @@ function renderizar() {
   const termo = semAcento(filtro.texto)
   const achadas = especies.filter((e) => semAcento(`${e.nome} ${e.cientifico} ${e.oferece ?? ''}`).includes(termo))
   const visiveis = achadas.filter((e) => !filtro.mes || e.meses.includes(filtro.mes))
-  const largo = matchMedia('(min-width: 640px)').matches // cards start collapsed on phones
   const abertos = new Set([...document.querySelectorAll('#lista-especies details[open]')].map((d) => d.parentElement.id))
-  $('#lista-especies').innerHTML = visiveis.map((e) => cartao(e, largo || visiveis.length === 1 || abertos.has(`esp-${e.id}`))).join('')
+  $('#lista-especies').innerHTML = visiveis.map((e) => cartao(e, largo.matches || visiveis.length === 1 || abertos.has(`esp-${e.id}`))).join('')
   $('#especies-titulo').hidden = !visiveis.length
   // Most mapped plants are not in the survey, so the search points to them on the map.
   const noMapa = termo ? areas.flatMap((a, i) => a.plantas.filter((p) => semAcento(p.nome).includes(termo)).map((p) => ({ ...p, area: a.nome, i }))) : []
@@ -247,6 +261,15 @@ $('#calendario thead tr').innerHTML =
     (m, i) =>
       `<th scope="col" data-mes="${i + 1}" aria-label="${m}" class="rounded-md py-1 text-xs font-extrabold uppercase"><span class="sm:hidden">${m[0]}</span><span class="hidden sm:inline">${m.slice(0, 3)}</span></th>`,
   ).join('')
+
+// How many species of the whole survey flower each month: shows the months bees have the least food.
+const porMes = MESES.map((_, i) => especies.filter((e) => e.meses.includes(i + 1)).length)
+$('#calendario thead').insertAdjacentHTML(
+  'beforeend',
+  `<tr><th scope="row" class="px-1 text-left text-xs font-bold text-tinta/75"><span class="sm:hidden">Em flor</span><span class="hidden sm:inline">Espécies em flor</span></th>${porMes
+    .map((n, i) => `<td class="h-7 text-center text-xs font-bold text-tinta/75" title="${n} espécies em flor em ${MESES[i]}">${n}</td>`)
+    .join('')}</tr>`,
+)
 
 $('#nome-mes-atual').textContent = MESES[mesAtual - 1]
 
@@ -307,6 +330,8 @@ $('#calendario').addEventListener('click', (ev) => {
   if (link) document.querySelector(`${link.hash} details`).open = true
 })
 
+largo.addEventListener('change', renderizar)
+$('#lista-especies').addEventListener('click', (ev) => largo.matches && ev.target.closest('summary') && ev.preventDefault())
 renderizar()
 // The QR code opens ?mes=12: start at the result instead of the cover.
 if (filtro.mes && !location.hash && scrollY === 0) $('#flores').scrollIntoView({ behavior: 'instant' })

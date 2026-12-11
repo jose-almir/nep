@@ -20,7 +20,7 @@ const ICONES = {
   rosa: petalas('M12 9c-3.5-1.5-3.5-6 0-7 3.5 1 3.5 5.5 0 7z', 6) + miolo(3),
 }
 
-// The team's survey (equipe, Dec 2026), in flowering order. `meses` uses 1–12.
+// The team's survey (equipe, Dec 2026); sorted below by flowering season. `meses` uses 1–12.
 // `oferece`, `abelhas` and `seca` only hold what the survey states; `conferir` is what the team still has to confirm.
 // `foto` = src/img/plantas/<id>.webp, only for species whose identification is not in doubt.
 export const especies = [
@@ -42,3 +42,23 @@ export const especies = [
   { id: 'celestina', nome: 'Celestina', cientifico: 'Ageratum houstonianum', floracao: 'outubro a janeiro', meses: [1, 10, 11, 12], icone: ICONES.tufo, ambiente: 'jardins e áreas abertas', conferir: 'identificação' },
   { id: 'angico-branco', nome: 'Angico-branco', cientifico: 'Anadenanthera colubrina', floracao: 'novembro a janeiro', meses: [1, 11, 12], icone: ICONES.pompom, ambiente: 'mata seca, Caatinga e áreas de transição', conferir: 'identificação' },
 ]
+
+// Season = longest run of consecutive months, wrapping the year: outubro a janeiro starts in outubro,
+// and Araçá (set–nov and jan) counts as set–nov. `fim` may pass 12 so wrapped seasons compare correctly.
+function temporada(meses) {
+  if (meses.length === 12) return [1, 12]
+  const trechos = meses
+    .filter((m) => !meses.includes(m === 1 ? 12 : m - 1))
+    .map((ini) => {
+      let fim = ini
+      while (meses.includes((fim % 12) + 1)) fim++
+      return [ini, fim]
+    })
+  return trechos.reduce((a, b) => (b[1] - b[0] > a[1] - a[0] ? b : a))
+}
+// By start month, then the one that ends first: the calendar reads as a staircase.
+especies.sort((a, b) => {
+  const [ia, fa] = temporada(a.meses)
+  const [ib, fb] = temporada(b.meses)
+  return ia - ib || fa - fb
+})
