@@ -148,6 +148,44 @@ const satelite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/servic
   attribution: '&copy; Esri, Maxar, Earthstar Geographics',
 })
 L.control.layers({ Ruas: ruas, 'Satélite': satelite }, null, { position: 'bottomleft' }).addTo(mapa)
+
+// Google's imagery is much sharper around Ubajara; Esri (above) stays as the fallback when the key, quota or service fails.
+// The key is public by design: Google only accepts it from nep.almirdev.com, and only for the Map Tiles API.
+const CHAVE_GOOGLE = 'AIzaSyAxQb9hheEq-U0PLwomPcepIcrAWSIe1w8'
+const ESRI = { url: satelite._url, maxNativeZoom: 17, attribution: satelite.options.attribution }
+function trocarSatelite({ url, maxNativeZoom, attribution }) {
+  const ativo = mapa.hasLayer(satelite)
+  if (ativo) mapa.attributionControl.removeAttribution(satelite.options.attribution)
+  Object.assign(satelite.options, { maxNativeZoom, attribution })
+  satelite.setUrl(url)
+  if (ativo) mapa.attributionControl.addAttribution(attribution)
+}
+async function sateliteGoogle() {
+  const api = 'https://tile.googleapis.com'
+  const r = await fetch(`${api}/v1/createSession?key=${CHAVE_GOOGLE}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ mapType: 'satellite', language: 'pt-BR', region: 'BR' }),
+  })
+  if (!r.ok) return // key refused or quota used up: keep Esri
+  const { session } = await r.json()
+  const google = `${api}/v1/2dtiles/{z}/{x}/{y}?session=${session}&key=${CHAVE_GOOGLE}`
+  trocarSatelite({ url: google, maxNativeZoom: 19, attribution: 'Google Maps' })
+  let erros = 0
+  satelite.on('tileerror', () => ++erros === 3 && satelite._url === google && trocarSatelite(ESRI))
+  // Google requires its copyright for the area in view, next to "Google Maps".
+  const creditar = async () => {
+    if (!mapa.hasLayer(satelite) || satelite._url !== google) return
+    const b = mapa.getBounds()
+    const v = await fetch(`${api}/tile/v1/viewport?session=${session}&key=${CHAVE_GOOGLE}&zoom=${mapa.getZoom()}&north=${b.getNorth()}&south=${b.getSouth()}&east=${b.getEast()}&west=${b.getWest()}`)
+    if (!v.ok || satelite._url !== google) return
+    const { copyright } = await v.json()
+    trocarSatelite({ url: google, maxNativeZoom: 19, attribution: copyright ? `Google Maps · ${copyright}` : 'Google Maps' })
+  }
+  mapa.on('moveend', creditar)
+  satelite.on('add', creditar)
+}
+sateliteGoogle().catch(() => {}) // offline or blocked: Esri stays
 L.control.scale({ imperial: false }).addTo(mapa)
 
 // The survey and the maps cover different plants, so the map does not follow the month filter.
