@@ -16,8 +16,9 @@
   - [x] **Margaridas:** *Bellis perennis*, sem período local definido; o site mostra "época incerta" (14/12).
 
 - [x] **Identificação e meses confirmados (14/12):** marmeleiro (*Croton blanchetianus*, outubro a julho, mais de fevereiro a abril), angico-branco, gardênia (meses estimados), assa-peixe (*Vernonia polyanthes*), ipê-roxo (*Handroanthus impetiginosus*), pata-de-vaca (*Bauhinia forficata*), araçá (*Psidium cattleianum*, setembro a março).
-- [ ] **Feijão-bravo:** *Cynophalla flexuosa* ou *C. hastata*? Os meses mudam conforme a espécie. A foto antiga (*Cratylia argentea*) saiu do site. A lista de fontes ainda cita "Aspectos Ecológicos de *Cratylia argentea*": confirmar se fica.
-- [ ] **Celestina e jitiranda:** ainda sem confirmação.
+- [x] **Feijão-bravo:** são duas espécies com o mesmo nome popular, *Cynophalla flexuosa* e *C. hastata*, cada uma com seus meses (14/12). O site mostra as duas. A lista de fontes ainda cita "Aspectos Ecológicos de *Cratylia argentea*", que é outra planta: confirmar se fica.
+- [x] **Jitiranda:** *Ipomoea bahiensis* (14/12).
+- [x] **Celestina:** removida do site a pedido da equipe, que não achou fonte confiável sobre ela (14/12).
 
 ### Decidido em 14/12
 
@@ -74,8 +75,11 @@ Do iNaturalist, com licença livre para uso não comercial e crédito ao autor. 
 | Ipê-roxo | Víctor de Paiva | CC BY-NC | Natal, RN | [24055386](https://www.inaturalist.org/observations/24055386) |
 | Marmeleiro | Frederico Acaz Sonntag | CC BY-NC | São José de Piranhas, PB | [201358832](https://www.inaturalist.org/observations/201358832) |
 | Pata-de-vaca | Néri Andrades | CC BY-NC | Maquiné, RS | [68448591](https://www.inaturalist.org/observations/68448591) |
+| Feijão-bravo (*C. flexuosa*) | Guilherme A. Fischer | CC BY-NC | Arraial do Cabo, RJ | [104007298](https://www.inaturalist.org/observations/104007298) |
+| Feijão-bravo (*C. hastata*) | alexandre callou sampaio | CC BY-NC | Barbalha, CE | [141780417](https://www.inaturalist.org/observations/141780417) |
+| Jitiranda | Breno Figueiredo | CC BY | Iguatu, CE | [82538329](https://www.inaturalist.org/observations/82538329) |
 
 - [x] Aprovar o uso dessas 8 fotos (10/12)
 - [x] 7 fotos novas das espécies confirmadas em 14/12 (tabela acima)
-- [ ] **Sem foto (o card mostra o ícone):** feijão-bravo, celestina e jitiranda, até a espécie ser confirmada
+- [x] Todas as 17 espécies do levantamento têm foto
 - [ ] **Plantas dos mapas:** já têm nome científico; fotos só se a equipe mandar ou se você aprovar fotos do iNaturalist

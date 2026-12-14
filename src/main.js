@@ -132,7 +132,7 @@ const periodo = (meses) =>
 const epoca = (e) => e.floracao.replace(/[a-zç]+/g, (p) => (MESES.some((m) => m.toLowerCase() === p) ? p.slice(0, 3) : p))
 const linhaCalendario = (e) => `
   <tr>
-    <th scope="row" class="py-1 pr-1 text-left text-xs font-bold sm:text-sm"><div class="flex items-center gap-1.5">${iconeSvg(e, 'size-4 shrink-0 lg:size-5')}<div class="min-w-0"><a href="#esp-${e.id}" class="block truncate underline decoration-tinta/25 underline-offset-4 hover:decoration-tinta lg:text-base">${e.nome}</a><span class="block text-[11px] font-semibold text-tinta/70 sm:text-xs lg:text-sm">${epoca(e)}</span></div></div></th>
+    <th scope="row" class="py-1 pr-1 text-left text-xs font-bold sm:text-sm"><div class="flex items-center gap-1.5">${iconeSvg(e, 'size-4 shrink-0 lg:size-5')}<div class="min-w-0"><a href="#esp-${e.id}" class="block underline decoration-tinta/25 underline-offset-4 hover:decoration-tinta lg:text-base">${e.nome}</a><span class="block text-[11px] font-semibold text-tinta/70 sm:text-xs lg:text-sm">${epoca(e)}</span></div></div></th>
     ${MESES.map((_, i) => `<td class="${trilho(i + 1)}">${barra(e, i + 1)}</td>`).join('')}
   </tr>`
 
