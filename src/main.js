@@ -67,6 +67,7 @@ function faixaMeses(meses) {
 
 const fato = (rotulo, valor) => (valor ? `<p><b>${rotulo}:</b> ${valor}</p>` : '')
 
+// "Ainda em confirmação" stays in the markup but hidden (user's call, 14/12): remove `hidden` to show it again.
 // Collapsed on phones, where 17 open cards would push everything else far down; the season stays visible.
 // From tablets up they are plain, always-open boxes: a closed card in the grid is stretched into an empty box.
 const largo = matchMedia('(min-width: 640px)')
@@ -103,7 +104,7 @@ function cartao(e, aberto) {
           ${fato('Abelhas registradas', e.abelhas && `<i>${e.abelhas}</i>`)}
           ${fato('Ambiente provável', e.ambiente)}
         </div>
-        ${pendente ? `<p class="mt-3 text-sm text-tinta/75 italic">Ainda em confirmação: ${pendente}.</p>` : ''}
+        ${pendente ? `<p hidden class="mt-3 text-sm text-tinta/75 italic" data-confirmar>Ainda em confirmação: ${pendente}.</p>` : ''}
       </div>
     </${caixa}>
   </li>`
