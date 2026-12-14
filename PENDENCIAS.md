@@ -12,16 +12,12 @@
 
 - [x] **O que significa NEP?** Núcleo de Estudos e Pesquisa em Polinização (mensagem da equipe de 14/12; decidido em 14/12).
 - [x] **Meses de floração e nome científico das plantas dos mapas** (Eric, 14/12). São estimativas da equipe, com registros publicados e o período de chuvas de Ubajara; o site diz isso acima do mapa.
-  - [ ] **Onze-horas:** a mensagem cortou em "fevereiro e m…". O site usa setembro a março. Confirmar.
-  - [ ] **Margaridas:** a equipe indicou *Bellis perennis* (margarida-europeia, de jardim). Confirmar se é essa mesmo.
+  - [x] **Onze-horas:** setembro a março, confirmado (14/12).
+  - [x] **Margaridas:** *Bellis perennis*, sem período local definido; o site mostra "época incerta" (14/12).
 
-- [ ] **Conferir a identificação das espécies do levantamento:**
-  - [ ] Marmeleiro: *Croton sonderianus* ou *Cydonia*? E os meses: só fevereiro e março?
-  - [ ] Angico-branco: *Anadenanthera colubrina* ou *Colubrina*?
-  - [ ] Feijão-bravo: floresce de janeiro a junho ou de abril a outubro?
-  - [ ] Celestina e gardênia: são mesmo essas espécies?
-  - [ ] Espécie exata: assa-peixe, jitiranda, ipê, pata-de-vaca e araçá
-- [ ] **Araçá:** floresce mesmo de setembro a novembro e em janeiro, sem dezembro?
+- [x] **Identificação e meses confirmados (14/12):** marmeleiro (*Croton blanchetianus*, outubro a julho, mais de fevereiro a abril), angico-branco, gardênia (meses estimados), assa-peixe (*Vernonia polyanthes*), ipê-roxo (*Handroanthus impetiginosus*), pata-de-vaca (*Bauhinia forficata*), araçá (*Psidium cattleianum*, setembro a março).
+- [ ] **Feijão-bravo:** *Cynophalla flexuosa* ou *C. hastata*? Os meses mudam conforme a espécie. A foto antiga (*Cratylia argentea*) saiu do site. A lista de fontes ainda cita "Aspectos Ecológicos de *Cratylia argentea*": confirmar se fica.
+- [ ] **Celestina e jitiranda:** ainda sem confirmação.
 
 ### Decidido em 14/12
 
@@ -67,12 +63,19 @@ Do iNaturalist, com licença livre para uso não comercial e crédito ao autor. 
 | Aroeira | Alexandre Callou Sampaio | CC BY-NC | Barbalha, CE | [241776003](https://www.inaturalist.org/observations/241776003) |
 | Catingueira | leojales | CC BY-NC | Itaitinga, CE | [270006145](https://www.inaturalist.org/observations/270006145) |
 | Cipó-uva | Célio Moura Neto | CC BY-NC | Fortaleza, CE | [181208538](https://www.inaturalist.org/observations/181208538) |
-| Feijão-bravo | Célio Moura Neto | CC BY-NC | Caucaia, CE | [182953359](https://www.inaturalist.org/observations/182953359) |
 | Pitanga | Romi Galeota Lencina | CC BY | Misiones, Argentina | [183141888](https://www.inaturalist.org/observations/183141888) |
 | Cipó-de-ouro | Guilherme A. Fischer | CC BY-NC | São Sebastião, SP | [36798849](https://www.inaturalist.org/observations/36798849) |
 | Goiabeira | Vitor Domingues | CC BY-NC | Pedro Leopoldo, MG | [96573935](https://www.inaturalist.org/observations/96573935) |
 | Mentrasto | Eric Fischer Rempe | CC BY-NC | Alexânia, GO | [90244628](https://www.inaturalist.org/observations/90244628) |
+| Angico-branco | pedrosantoss | CC BY-NC | Junco do Seridó, PB | [190798257](https://www.inaturalist.org/observations/190798257) |
+| Araçá | Luís A. Funez | CC BY-NC | Navegantes, SC | [253226526](https://www.inaturalist.org/observations/253226526) |
+| Assa-peixe | Carlos A S Correia | CC BY-NC | Brasília, DF | [46155796](https://www.inaturalist.org/observations/46155796) |
+| Gardênia | C. Jean Law | CC BY-NC | Hong Kong | [76013773](https://www.inaturalist.org/observations/76013773) |
+| Ipê-roxo | Víctor de Paiva | CC BY-NC | Natal, RN | [24055386](https://www.inaturalist.org/observations/24055386) |
+| Marmeleiro | Frederico Acaz Sonntag | CC BY-NC | São José de Piranhas, PB | [201358832](https://www.inaturalist.org/observations/201358832) |
+| Pata-de-vaca | Néri Andrades | CC BY-NC | Maquiné, RS | [68448591](https://www.inaturalist.org/observations/68448591) |
 
 - [x] Aprovar o uso dessas 8 fotos (10/12)
-- [ ] **Faltam 9 fotos**, que esperam a equipe confirmar a espécie (por enquanto o card mostra o ícone): angico-branco, araçá, assa-peixe, celestina, gardênia, ipê, jitiranda, marmeleiro e pata-de-vaca
+- [x] 7 fotos novas das espécies confirmadas em 14/12 (tabela acima)
+- [ ] **Sem foto (o card mostra o ícone):** feijão-bravo, celestina e jitiranda, até a espécie ser confirmada
 - [ ] **Plantas dos mapas:** já têm nome científico; fotos só se a equipe mandar ou se você aprovar fotos do iNaturalist

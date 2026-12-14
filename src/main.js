@@ -98,6 +98,7 @@ function cartao(e, aberto) {
         ${e.seca ? '<p class="mb-2 inline-block rounded-full bg-mel px-3 py-0.5 text-xs font-extrabold">Alimento na seca</p>' : ''}
         <div class="space-y-1 text-sm">
           ${fato('Floração', e.floracao)}
+          ${fato('Mais flores', e.pico)}
           ${fato('Oferece às abelhas', e.oferece)}
           ${fato('Abelhas registradas', e.abelhas && `<i>${e.abelhas}</i>`)}
           ${fato('Ambiente provável', e.ambiente)}
@@ -126,7 +127,7 @@ const barra = (e, m) => {
 // Months as words for the mapped plants: [11, 12, 1] → "nov a jan", all twelve → "o ano todo".
 const abrev = (m) => MESES[((m - 1) % 12)].slice(0, 3)
 const periodo = (meses) =>
-  meses.length === 12 ? 'o ano todo' : trechos(meses).map(([a, b]) => (a === b ? abrev(a) : `${abrev(a)} a ${abrev(b)}`)).join(' e ')
+  !meses.length ? 'época incerta' : meses.length === 12 ? 'o ano todo' : trechos(meses).map(([a, b]) => (a === b ? abrev(a) : `${abrev(a)} a ${abrev(b)}`)).join(' e ')
 const epoca = (e) => e.floracao.replace(/[a-zç]+/g, (p) => (MESES.some((m) => m.toLowerCase() === p) ? p.slice(0, 3) : p))
 const linhaCalendario = (e) => `
   <tr>

@@ -1,7 +1,7 @@
 // Plants mapped by the team in QGIS (SIRGAS 2000 / UTM 24S), read off the printed grid of each property map.
 // Owners' names stay out on purpose: these are private properties. `lado` = which side of the point the map label goes.
 // `meses` (1–12): the team's estimate (14/12/2026) from published flowering records and Ubajara's rainy season;
-// Marmeleiro uses the survey's months. Onze-horas' message was cut after "fevereiro e m": read as março.
+// Marmeleiro uses the survey's months. Onze-horas confirmed as setembro a março; Margaridas has no local period (empty).
 export const areas = [
   {
     nome: 'Nova Veneza',
@@ -12,7 +12,7 @@ export const areas = [
       { nome: 'Bamburral', cientifico: 'Mesosphaerum suaveolens', meses: [2, 3, 4, 5, 6], lat: -3.83515, lng: -41.01957 },
       { nome: 'Angico-de-bezerro', cientifico: 'Pityrocarpa moniliformis', meses: [1, 2, 3], lat: -3.83531, lng: -41.01946 },
       { nome: 'Juazeiro', cientifico: 'Sarcomphalus joazeiro', meses: [1, 11, 12], lat: -3.83540, lng: -41.01976 },
-      { nome: 'Marmeleiro', cientifico: 'Croton sonderianus', meses: [2, 3], lat: -3.83564, lng: -41.01979 },
+      { nome: 'Marmeleiro', cientifico: 'Croton blanchetianus', meses: [1, 2, 3, 4, 5, 6, 7, 10, 11, 12], lat: -3.83564, lng: -41.01979 },
       { nome: 'Sabiá', cientifico: 'Mimosa caesalpiniifolia', meses: [3, 4], lat: -3.83566, lng: -41.01943 },
       { nome: 'Mofumbo', cientifico: 'Combretum leprosum', meses: [2, 3, 4, 5], lat: -3.83588, lng: -41.01960 },
     ],
@@ -48,7 +48,7 @@ export const areas = [
     municipio: 'Ibiapina',
     lado: 'esquerda',
     plantas: [
-      { nome: 'Margaridas', cientifico: 'Bellis perennis', meses: [5, 6, 7, 8, 9], lat: -3.95043, lng: -40.86954 },
+      { nome: 'Margaridas', cientifico: 'Bellis perennis', meses: [], lat: -3.95043, lng: -40.86954 },
       { nome: 'Bougainville', cientifico: 'Bougainvillea spectabilis', meses: [3, 4, 5, 9, 10, 11], lat: -3.95068, lng: -40.86940 },
       { nome: 'Onze-horas', cientifico: 'Portulaca grandiflora', meses: [1, 2, 3, 9, 10, 11, 12], lat: -3.95092, lng: -40.86967 },
     ],
