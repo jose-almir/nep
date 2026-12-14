@@ -26,7 +26,7 @@
 ### Decidido em 14/12
 
 - [x] Logo: fica o atual (abelha no hexágono)
-- [x] Slogan: "Até o menor ser faz a diferença…" (do Instagram)
+- [x] Slogan: "Até o menor ser faz a diferença." (do Instagram)
 - [x] Fotos e e-mail: a equipe não mandou; o contato fica só no Instagram e os cards sem foto mostram o ícone
 - [x] Texto "Sobre o NEP": o da equipe, com revisão de escrita
 
