@@ -68,10 +68,6 @@
   }
 
   /* Yellow/black "under construction" tape for the site-wide WIP notice. */
-  .faixa-obra {
-    background: repeating-linear-gradient(-45deg, var(--color-mel) 0 14px, var(--color-tinta) 14px 28px);
-  }
-
   .titulo-secao {
     @apply flex items-center justify-center gap-3 text-2xl font-black tracking-tight lg:text-3xl;
   }
@@ -95,9 +91,6 @@
   }
   .chip[aria-pressed="true"] { @apply border-tinta bg-tinta text-mel; }
 }
-
-/* Pending content (maps, contact, socials). Add class="ocultar-pendentes" to <html> to hide it all. */
-.ocultar-pendentes [data-pendente] { display: none !important; }
 
 ::view-transition-group(*) {
   animation-duration: 350ms;

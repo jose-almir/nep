@@ -3,11 +3,11 @@ import '@fontsource/caveat/700.css'
 import 'leaflet/dist/leaflet.css'
 import './style.css'
 import L from 'leaflet'
-import { createIcons, House, Flower2, MapPin, Info, MessageCircle, Menu, X, Search, ChevronRight, CalendarDays, Leaf, Check, ShieldCheck, TreeDeciduous, Ban, Construction, Maximize2 } from 'lucide'
-import { especies, MESES } from './especies.js'
+import { createIcons, House, Flower2, MapPin, Info, MessageCircle, Menu, X, Search, ChevronRight, CalendarDays, Leaf, Check, ShieldCheck, TreeDeciduous, Ban, Maximize2 } from 'lucide'
+import { especies, MESES, trechos } from './especies.js'
 import { areas } from './areas.js'
 
-const icons = { House, Flower2, MapPin, Info, MessageCircle, Menu, X, Search, ChevronRight, CalendarDays, Leaf, Check, ShieldCheck, TreeDeciduous, Ban, Construction, Maximize2 }
+const icons = { House, Flower2, MapPin, Info, MessageCircle, Menu, X, Search, ChevronRight, CalendarDays, Leaf, Check, ShieldCheck, TreeDeciduous, Ban, Maximize2 }
 const desenharIcones = () => createIcons({ icons, attrs: { 'aria-hidden': 'true' } })
 
 const $ = (s) => document.querySelector(s)
@@ -123,6 +123,10 @@ const barra = (e, m) => {
   return `<span class="block h-2 bg-tinta lg:h-3 ${inicio} ${fim}"></span><span class="sr-only">floresce</span>`
 }
 // The season in words under the name, so a row reads without following a column up to its month.
+// Months as words for the mapped plants: [11, 12, 1] → "nov a jan", all twelve → "o ano todo".
+const abrev = (m) => MESES[((m - 1) % 12)].slice(0, 3)
+const periodo = (meses) =>
+  meses.length === 12 ? 'o ano todo' : trechos(meses).map(([a, b]) => (a === b ? abrev(a) : `${abrev(a)} a ${abrev(b)}`)).join(' e ')
 const epoca = (e) => e.floracao.replace(/[a-zç]+/g, (p) => (MESES.some((m) => m.toLowerCase() === p) ? p.slice(0, 3) : p))
 const linhaCalendario = (e) => `
   <tr>
@@ -196,7 +200,7 @@ $('#lista-areas').innerHTML = areas
   .map(
     (a, i) => `<li><button type="button" data-area="${i}" class="flex w-full items-start gap-3 rounded-xl px-2 py-2 text-left transition-colors hover:bg-mel/30 aria-pressed:bg-mel/40">
     <span class="marcador size-9 shrink-0 font-extrabold" aria-hidden="true">${a.plantas.length}</span>
-    <span class="flex-1"><span class="block font-bold">${a.nome} <span class="font-normal text-tinta/75">· ${a.municipio}</span></span><span class="block text-sm text-tinta/75">${a.plantas.map((p) => p.nome).join(', ')}</span></span>
+    <span class="flex-1"><span class="block font-bold">${a.nome} <span class="font-normal text-tinta/75">· ${a.municipio}</span></span><span class="block text-sm text-tinta/75">${a.plantas.map((p) => `${p.nome} (${periodo(p.meses)})`).join(', ')}</span></span>
     <i data-lucide="chevron-right" class="mt-2 size-5 shrink-0"></i>
   </button></li>`,
   )
@@ -215,11 +219,18 @@ function renderizar() {
   const abertos = new Set([...document.querySelectorAll('#lista-especies details[open]')].map((d) => d.parentElement.id))
   $('#lista-especies').innerHTML = visiveis.map((e) => cartao(e, largo.matches || visiveis.length === 1 || abertos.has(`esp-${e.id}`))).join('')
   $('#especies-titulo').hidden = !visiveis.length
-  // Most mapped plants are not in the survey, so the search points to them on the map.
-  const noMapa = termo ? areas.flatMap((a, i) => a.plantas.filter((p) => semAcento(p.nome).includes(termo)).map((p) => ({ ...p, area: a.nome, i }))) : []
-  $('#busca-mapa').innerHTML = noMapa
-    .map((p) => `<button type="button" data-area="${p.i}" class="chip gap-2 normal-case"><i data-lucide="map-pin" class="size-4"></i>${p.nome} no mapa: ${p.area}</button>`)
-    .join('')
+  // Most mapped plants are not in the survey, so the search and the month filter point to them on the map.
+  // One button per area, so a busy month stays short on a phone.
+  const noMapa = termo || filtro.mes
+    ? areas
+        .map((a, i) => ({ ...a, i, achadas: a.plantas.filter((p) => semAcento(`${p.nome} ${p.cientifico}`).includes(termo) && (!filtro.mes || p.meses.includes(filtro.mes))) }))
+        .filter((a) => a.achadas.length)
+    : []
+  $('#busca-mapa').innerHTML =
+    (noMapa.length ? `<p class="w-full text-sm font-bold">${filtro.mes && !termo ? `No mapa, também florescem em ${MESES[filtro.mes - 1]}:` : 'No mapa:'}</p>` : '') +
+    noMapa
+      .map((a) => `<button type="button" data-area="${a.i}" class="chip h-auto max-w-full shrink gap-2 py-2 text-left font-normal normal-case"><i data-lucide="map-pin" class="size-4 shrink-0"></i><span><b>${a.nome}:</b> ${a.achadas.map((p) => p.nome).join(', ')}</span></button>`)
+      .join('')
   $('#calendario tbody').innerHTML = visiveis.map(linhaCalendario).join('')
   $('#calendario').parentElement.classList.toggle('hidden', !visiveis.length)
   $('#vazio').classList.toggle('hidden', visiveis.length > 0 || noMapa.length > 0)

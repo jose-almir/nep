@@ -1,6 +1,6 @@
 # Pendências do site NEP
 
-**Prazo do site:** 15/12/2026 · **Respostas da equipe:** até sábado, 12/12 · Atualizado em 11/12/2026
+**Prazo do site:** 15/12/2026 · **Respostas da equipe:** até sábado, 12/12 · Atualizado em 14/12/2026
 
 ## 1. Respostas da equipe
 
@@ -10,15 +10,10 @@
 
 ### Mudam o conteúdo
 
-- [x] **O que significa NEP?** Núcleo de Estudos e Pesquisas em Polinização (bio do Instagram @nep_gwa, 11/12).
-- [ ] **Meses de floração e nome científico das 19 plantas dos mapas.** Só temos os meses do marmeleiro.
-
-  | Área | Plantas sem meses |
-  |---|---|
-  | Nova Veneza | angico-de-bezerro, bamburral, juazeiro, sabiá, mofumbo, jurema-preta |
-  | Sítio Azedo | hibisco, margaridão, picão-de-padre, camará, vassourinha-de-botão |
-  | Sítio Laranjeiras | maçã-de-peru, canudo-de-pito, camará, guanxuma, flor-de-guarujá, vassourinha-de-botão, cosmos-lilás |
-  | Sítio Cajueiro | margaridas, bougainville, onze-horas |
+- [x] **O que significa NEP?** Núcleo de Estudos e Pesquisa em Polinização (mensagem da equipe de 14/12; decidido em 14/12).
+- [x] **Meses de floração e nome científico das plantas dos mapas** (Eric, 14/12). São estimativas da equipe, com registros publicados e o período de chuvas de Ubajara; o site diz isso acima do mapa.
+  - [ ] **Onze-horas:** a mensagem cortou em "fevereiro e m…". O site usa setembro a março. Confirmar.
+  - [ ] **Margaridas:** a equipe indicou *Bellis perennis* (margarida-europeia, de jardim). Confirmar se é essa mesmo.
 
 - [ ] **Conferir a identificação das espécies do levantamento:**
   - [ ] Marmeleiro: *Croton sonderianus* ou *Cydonia*? E os meses: só fevereiro e março?
@@ -27,13 +22,13 @@
   - [ ] Celestina e gardênia: são mesmo essas espécies?
   - [ ] Espécie exata: assa-peixe, jitiranda, ipê, pata-de-vaca e araçá
 - [ ] **Araçá:** floresce mesmo de setembro a novembro e em janeiro, sem dezembro?
-- [ ] **Contato:** a equipe ou a escola tem um e-mail para o site? Hoje o cartão "Fale com o NEP" só tem o Instagram @nep_gwa. (Cidade da escola já confirmada: Ubajara, CE.)
 
-### Arquivos que não vieram
+### Decidido em 14/12
 
-- [ ] Logo em boa qualidade (o do site tem só 112×93 px)
-- [ ] Calendário floral citado no texto do levantamento
-- [ ] Fotos das plantas, com o nome de quem tirou
+- [x] Logo: fica o atual (abelha no hexágono)
+- [x] Slogan: "Até o menor ser faz a diferença…" (do Instagram)
+- [x] Fotos e e-mail: a equipe não mandou; o contato fica só no Instagram e os cards sem foto mostram o ícone
+- [x] Texto "Sobre o NEP": o da equipe, com revisão de escrita
 
 ### Aviso para a equipe
 
@@ -43,13 +38,10 @@
 
 ### Depois das respostas
 
-- [ ] Trocar o nome do NEP no cabeçalho e no rodapé (`index.html`)
-- [ ] Se o nome do NEP mudar, refazer a imagem de compartilhamento `public/og.jpg` e trocar `?v=3` por `?v=4` no `index.html`
-- [ ] Trocar o logo (`src/img/logo.png`)
-- [ ] Atualizar meses e espécies (`src/especies.js`) e plantas dos mapas (`src/areas.js`)
-- [ ] Rever o texto "Os meses de floração delas ainda estão sendo levantados", acima do mapa
-- [ ] Trocar ou acrescentar fotos: salvar em `src/img/plantas/<id>.webp` e preencher `foto` em `src/especies.js`
-- [ ] Tirar a faixa "Site em construção": apagar o `<aside data-pendente>` do `index.html`
+- [x] Trocar o nome do NEP e refazer a imagem de compartilhamento (14/12)
+- [x] Meses e nomes científicos das plantas dos mapas (`src/areas.js`) e texto acima do mapa (14/12)
+- [ ] Atualizar espécies do levantamento (`src/especies.js`) quando a identificação for confirmada
+- [x] Tirar a faixa "Site em construção" (14/12)
 
 ### Antes do dia 15
 
@@ -83,4 +75,4 @@ Do iNaturalist, com licença livre para uso não comercial e crédito ao autor. 
 
 - [x] Aprovar o uso dessas 8 fotos (10/12)
 - [ ] **Faltam 9 fotos**, que esperam a equipe confirmar a espécie (por enquanto o card mostra o ícone): angico-branco, araçá, assa-peixe, celestina, gardênia, ipê, jitiranda, marmeleiro e pata-de-vaca
-- [ ] **Plantas dos mapas:** esperam o nome científico
+- [ ] **Plantas dos mapas:** já têm nome científico; fotos só se a equipe mandar ou se você aprovar fotos do iNaturalist

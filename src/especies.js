@@ -45,16 +45,19 @@ export const especies = [
 
 // Season = longest run of consecutive months, wrapping the year: outubro a janeiro starts in outubro,
 // and Araçá (set–nov and jan) counts as set–nov. `fim` may pass 12 so wrapped seasons compare correctly.
-function temporada(meses) {
-  if (meses.length === 12) return [1, 12]
-  const trechos = meses
+// Runs of consecutive months as [início, fim], in calendar order of their start.
+export const trechos = (meses) =>
+  [...meses]
+    .sort((a, b) => a - b)
     .filter((m) => !meses.includes(m === 1 ? 12 : m - 1))
     .map((ini) => {
       let fim = ini
       while (meses.includes((fim % 12) + 1)) fim++
       return [ini, fim]
     })
-  return trechos.reduce((a, b) => (b[1] - b[0] > a[1] - a[0] ? b : a))
+function temporada(meses) {
+  if (meses.length === 12) return [1, 12]
+  return trechos(meses).reduce((a, b) => (b[1] - b[0] > a[1] - a[0] ? b : a))
 }
 // By start month, then the one that ends first: the calendar reads as a staircase.
 especies.sort((a, b) => {
