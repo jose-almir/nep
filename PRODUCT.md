@@ -39,8 +39,8 @@ A local survey: species and maps catalogued by the NEP team for Ubajara specific
 
 - Delivered by the team on 2026-12-10: flora survey (17 species with flowering months, `src/especies.js`), four property maps as PDF (22 plants, read into `src/areas.js`), project text, members, sources and Instagram.
 - The two sets share one species (marmeleiro), so the map does not follow the month filter.
-- Property owners' names are not published; the maps cover private land.
-- Still missing (asked on 2026-12-10): flowering months for the mapped plants, what NEP stands for (three versions exist), consent to publish exact locations, logo file, photos, some species identifications. Do not invent these.
+- Property owners' names are not published; the maps cover private land. Owners agreed to showing the plant locations (2026-12-14).
+- Still missing (asked on 2026-12-10): flowering months for the mapped plants, what NEP stands for (three versions exist), logo file, photos, some species identifications. Do not invent these.
 
 ## Product Principles
 

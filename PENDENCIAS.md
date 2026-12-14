@@ -6,7 +6,7 @@
 
 ### Mais urgente
 
-- [ ] **Autorização dos mapas.** Os donos dos terrenos concordam em mostrar no site, aberto a todos, o local exato das plantas? O nome do dono não aparece. O site já foi publicado em 10/12 com os pontos; se alguém não concordar, é preciso tirar a área de `src/areas.js` e do histórico do repositório.
+- [x] **Autorização dos mapas.** Os donos dos terrenos concordam em mostrar o local das plantas (confirmado em 14/12). O nome dos donos continua fora do site.
 
 ### Mudam o conteúdo
 
