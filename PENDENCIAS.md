@@ -54,7 +54,8 @@ Tudo o que a análise apontou foi feito e publicado em 10/12. Fica para ver no a
 
 - [ ] O botão do VLibras cobre o "Dez" do filtro em algumas posições da tela. O botão é do governo; só dá para mudar o lado em que ele aparece
 - [x] Satélite: o mapa usa o Google (Map Tiles API, chave restrita a nep.almirdev.com e 127.0.0.1:4173) e volta sozinho para o Esri se a chave, a cota ou o serviço falharem (14/12)
-- [ ] Limitar no Google Cloud as requisições por dia da Map Tiles API, para não haver cobrança acima da cota gratuita
+- [x] Teto diário da Map Tiles API ("2D Tiles requests per day") em 10.000 para 14 e 15/12
+- [ ] **16/12: baixar o teto para 3.000 ou menos.** A cota gratuita é de 100.000 por mês; com 10.000 por dia, um mês inteiro passaria dela
 
 ## 4. Fotos das plantas
 
